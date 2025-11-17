@@ -18,7 +18,7 @@ const getJson = async () => {
     const {
       data: { results },
     } = await axios.get(
-      "https://opentdb.com/api.php?amount=10&category=9&difficulty=easy&type=boolean"
+      "https://opentdb.com/api.php?amount=5&category=9&difficulty=easy&type=boolean"
     );
     return results;
   } catch (err) {
@@ -119,8 +119,10 @@ if (nextBtn.innerText === "Submit") {
   // Show total score
   result.innerText = `Quiz Completed! Your total score is ${score} out of ${quizzes.length}.`;
 }
+
 // ...existing code...
-  
+
+
   
 
 });

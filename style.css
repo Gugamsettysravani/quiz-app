@@ -157,3 +157,130 @@ h1 {
 .cur-score {
   font-size: 1.25rem;
 }
+// ...existing code...
+
+/* Responsive tweaks for Quiz App */
+@media (max-width: 768px) {
+  :root {
+    --card-padding: 16px;
+    --font-base: 15px;
+    --btn-padding: 10px 14px;
+  }
+
+  body {
+    font-size: var(--font-base);
+  }
+
+  .quiz {
+    padding: var(--card-padding);
+    margin: 0 12px;
+  }
+
+  .questions-container {
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+
+  .options-contianer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .options-contianer .button {
+    padding: var(--btn-padding);
+    font-size: 0.95rem;
+  }
+
+  .qns-count,
+  .cur-score,
+  .quiz-category {
+    font-size: 0.95rem;
+  }
+
+  .next,
+  .quit,
+  .play-btn {
+    padding: 10px 14px;
+    font-size: 0.95rem;
+  }
+
+  .result {
+    padding: 18px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --card-padding: 12px;
+    --font-base: 14px;
+    --btn-padding: 10px 12px;
+  }
+
+  body {
+    font-size: var(--font-base);
+  }
+
+  .quiz {
+    padding: var(--card-padding);
+    margin: 0 8px;
+  }
+
+  .questions-container {
+    font-size: 0.95rem;
+  }
+
+  /* stack options vertically on very small screens */
+  .options-contianer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .options-contianer .button {
+    width: 100%;
+    padding: 12px;
+    font-size: 0.95rem;
+  }
+
+  /* Make action buttons full width for easier tapping */
+  .next,
+  .quit,
+  .play-btn {
+    width: 100%;
+    display: block;
+    text-align: center;
+    padding: 12px;
+    margin-top: 8px;
+  }
+
+  /* Reduce spacing in header/metadata */
+  .qns-count,
+  .cur-score,
+  .quiz-category {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+  }
+
+  .result {
+    padding: 14px;
+    font-size: 0.95rem;
+  }
+}
+
+/* Optional: very large screens */
+@media (min-width: 1200px) {
+  .quiz {
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .options-contianer {
+    gap: 14px;
+  }
+}
+
+// ...existing code...
