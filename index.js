@@ -30,11 +30,23 @@ const getData = async () => {
   quizzes = await getJson();
   console.log(quizzes);
   console.log(quizzes.length);
+  if (quizzes && quizzes.length) {
+    createQuestionAndOptions(quizzes, currentQuestion);
+  }
 };
 
 getData();
 
-playBtn.addEventListener("click", () => {
+playBtn.addEventListener("click", async () => {
+  if (!quizzes || quizzes.length === 0) {
+    await getData();
+  }
+  // ensure first question is displayed
+  if (questionParent.innerText.trim() === "") {
+    questionParent.innerText = "";
+    optionsParent.innerText = "";
+    createQuestionAndOptions(quizzes, currentQuestion);
+  }
   quizBook.classList.remove("hide");
   rules.classList.add("hide");
 });
@@ -79,7 +91,7 @@ nextBtn.addEventListener("click", () => {
   if (nextBtn.innerText === "Submit") {
     console.log("here");
     quizBook.classList.add("hide");
-    result.classList.remove("hide");
+    showResult();
   }
 });
 
@@ -111,20 +123,34 @@ optionsParent.addEventListener("click", (e) => {
     disableOptions();
   }
 
-  // ...existing code...
-if (nextBtn.innerText === "Submit") {
-  console.log("here");
-  quizBook.classList.add("hide");
-  result.classList.remove("hide");
-  // Show total score
-  result.innerText = `Quiz Completed! Your total score is ${score} out of ${quizzes.length}.`;
-}
-
-// ...existing code...
-
-
-  
-
+  // If this was the last question and user has answered, show results
+  if (nextBtn.innerText === "Submit") {
+    showResult();
+  }
 });
 
-setTimeout(() => createQuestionAndOptions(quizzes, currentQuestion), 2000);
+function showResult() {
+  quizBook.classList.add("hide");
+  result.classList.remove("hide");
+  result.innerHTML = `
+    <p class="result-text">Quiz Completed!</p>
+    <p class="result-summary">You scored ${score} out of ${quizzes.length}.</p>
+    <button class="back-btn">Play Again</button>
+  `;
+}
+
+// Handle Play Again button inside result
+result.addEventListener("click", (e) => {
+  if (e.target.classList.contains("back-btn")) {
+    // Reset state
+    currentQuestion = 0;
+    score = 0;
+    questionParent.innerText = "";
+    optionsParent.innerText = "";
+    scoreContiner.innerText = ``;
+    nextBtn.innerText = "Next";
+    // Show rules (guidance) and hide result
+    rules.classList.remove("hide");
+    result.classList.add("hide");
+  }
+});

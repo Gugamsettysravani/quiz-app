@@ -283,4 +283,24 @@ h1 {
   }
 }
 
-// ...existing code...
+/* Result overlay: prominent Play Again button */
+.result .back-btn {
+  background-color: #10b981;
+  color: #ffffff;
+  padding: 12px 24px;
+  font-size: 1.1rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.18);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+}
+.result .back-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(16, 185, 129, 0.22);
+  opacity: 0.98;
+}
+.result .back-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 6px 14px rgba(16, 185, 129, 0.14);
+}
