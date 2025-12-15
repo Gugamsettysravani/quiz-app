@@ -304,3 +304,58 @@ h1 {
   transform: translateY(0);
   box-shadow: 0 6px 14px rgba(16, 185, 129, 0.14);
 }
+
+/* Improve responsiveness: stack grid and adjust quiz/result widths */
+@media (max-width: 900px) {
+  .grid-container-two-col {
+    grid-template-columns: 1fr;
+    height: auto;
+    gap: 2rem;
+    width: 92vw;
+  }
+
+  .section-img-box {
+    width: 100%;
+    height: auto;
+    justify-self: center;
+  }
+
+  .section-img {
+    width: 70%;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto;
+  }
+
+  .quiz {
+    width: min(92%, 700px);
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .result {
+    width: min(92%, 700px);
+  }
+}
+
+@media (max-width: 480px) {
+  .grid-container-two-col {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    height: auto;
+  }
+
+  .section-img-box {
+    display: none;
+  }
+
+  .quiz {
+    width: 92vw;
+    top: 52%;
+  }
+
+  .result {
+    width: 92vw;
+    padding: 14px;
+  }
+}
